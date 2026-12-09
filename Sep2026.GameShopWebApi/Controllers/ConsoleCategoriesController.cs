@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
 using Sep2026.GameShopWebApi.Models;
 using Sep2026.GameShopWebApi.Utils;
 using Sep2026.QuizConsoleApp.Database.GameShopAppDbContext;

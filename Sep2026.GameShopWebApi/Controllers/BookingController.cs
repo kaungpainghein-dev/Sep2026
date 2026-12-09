@@ -1,10 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Sep2026.GameShopWebApi.Models;
 using Sep2026.GameShopWebApi.Utils;
 using Microsoft.EntityFrameworkCore;
 using Sep2026.QuizConsoleApp.Database.GameShopAppDbContext;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Sep2026.GameShopWebApi.Controllers
 {
@@ -66,6 +64,18 @@ namespace Sep2026.GameShopWebApi.Controllers
             return Ok(reponse);
 
         }
+
+        //Test 
+        //private void Test()
+        //{
+        //    string type = "mg mg";
+        //    type = null;
+        //    object? response = new { name = "mg mg" };
+        //    response = null;
+
+        //    var response2 = response;
+        //}
+        
 
         //get by Id booking
         [HttpGet("{id}")]
@@ -332,6 +342,7 @@ namespace Sep2026.GameShopWebApi.Controllers
             int status = _db.SaveChanges();
             return status > 0 ? Ok("Successfully deleted") : BadRequest("Failed to delete booking");
         }
+
 
         //helper functions
         // to check the valid type with enum

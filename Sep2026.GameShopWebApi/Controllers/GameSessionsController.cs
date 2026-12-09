@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sep2026.GameShopWebApi.Models;
 using Sep2026.GameShopWebApi.Utils;
@@ -68,12 +67,15 @@ namespace Sep2026.GameShopWebApi.Controllers
 
             //check game ( allowed null )
             // note : this field can be null.later owner can add this.
-            if (createRequest.GameId.HasValue && createRequest.GameId <= 0)
+            Game? reqGame = null;
+            if (createRequest.GameId.HasValue)
             {
-                var reqGame = _db.Games.FirstOrDefault(game => game.Id == createRequest.GameId && game.IsDeleted == false);
+                reqGame = _db.Games.FirstOrDefault(game => game.Id == createRequest.GameId.Value && game.IsDeleted == false);
                 if (reqGame == null)
                     return NotFound("Game is not found.");
 
+                if (reqGame.AvailableStock <= 0)
+                    return BadRequest($"'{reqGame.Title}' is currently out of stock.");
             }
 
             //check booking if user provide bookingId value ( allowed null )
@@ -181,6 +183,10 @@ namespace Sep2026.GameShopWebApi.Controllers
                 totalAmount = reqConsole.Category.HourlyRate * totalHours;
             }
             reqConsole.CurrentStatus = "Taken";
+            if (reqGame != null)
+            {
+                reqGame.AvailableStock--;
+            }
             
 
             GameSession newGameSession = new GameSession

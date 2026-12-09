@@ -1,6 +1,4 @@
-﻿using System.Security.Permissions;
-
-namespace Sep2026.GameShopWebApi.Models
+﻿namespace Sep2026.GameShopWebApi.Models
 {
     public class ConsoleCategoryModel
     {

@@ -5,4 +5,5 @@
   <Project Path="Sep2026.QuizConsoleApp/Sep2026.QuizConsoleApp.csproj" />
   <Project Path="Sep2026.QuizConsoleAppDapper/Sep2026.QuizConsoleAppDapper.csproj" Id="9877e6db-522b-41fb-a552-3c03f045f820" />
   <Project Path="Sep2026.QuizConsoleAppWebApi/Sep2026.QuizConsoleAppWebApi.csproj" Id="1135b5e0-29a9-4903-aa05-9aab1d5ad87d" />
+  <Project Path="Sep2026.WebAppHttpClientFactory/Sep2026.WebAppHttpClientFactory.csproj" Id="b009abb1-ea1c-459f-b002-6e4d08425019" />
 </Solution>

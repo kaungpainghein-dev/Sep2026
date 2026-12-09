@@ -1,5 +1,3 @@
-using Sep2026.QuizConsoleApp.Database.GameShopAppDbContext;
-
 namespace Sep2026.GameShopWebApi.Models
 {
     
